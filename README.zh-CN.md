@@ -1,48 +1,70 @@
-![SGF · Skyrim Gun Framework](assets/sgf-banner.png)
+![天际枪械框架](assets/sgf-banner.png)
 
-[English](README.md) · **简体中文**　｜　[发布动态](https://github.com/Yukazi-git/Skyrim-Gun-Framework/releases) · [意见与建议](https://github.com/Yukazi-git/Skyrim-Gun-Framework/issues)
-
-> [!IMPORTANT]
-> **SGF 本体仍在测试，暂不提供下载。发布日期尚未公布。**
->
-> 目前仓库仅供了解项目。核心源码、安装包、作者工具（SDK）和测试武器包均未公开。GitHub 的 `Download ZIP` 只会打包仓库现有文件，无法用 MO2 安装为模组。
+[English](README.md) · **简体中文**　｜　[发行说明](https://github.com/Yukazi-git/Skyrim-Gun-Framework/releases/tag/v0.18.0) · [反馈问题](https://github.com/Yukazi-git/Skyrim-Gun-Framework/issues/new?template=bug-report.md) · [建议武器功能](https://github.com/Yukazi-git/Skyrim-Gun-Framework/issues/new?template=weapon-feedback.md)
 
 # 天际枪械框架
 
-**Skyrim Gun Framework（SGF）** 让《上古卷轴 V：天际》特别版的武器作者共用一套射击、弹药和存档系统。玩家从手枪换到另一位作者制作的步枪时，两把枪的手感可以完全不同，操作方式、弹量面板和枪械精通进度却能保持一致。
+**Skyrim Gun Framework（SGF）** 为《上古卷轴 V：天际》特别版提供射击、换弹、弹药记录和战斗界面。不同作者可以为武器设计各自的动作、射击手感和声音。玩家切换武器包时，可以沿用熟悉的操作和枪械精通进度。
 
-**只装框架会有枪吗？** 不会。SGF Core 负责通用机制，具体枪械由兼容的武器包提供。演示中出现的测试武器仅用于展示功能，公开版本包含哪些内容以发布说明为准。
+## 下载 0.18.0 正式版
 
-## 换弹到一半被打断，子弹算装进去了吗？
+**Windows x64 · Skyrim SE 1.5.97 · SKSE64 2.0.20**
 
-以一把打空的手枪为例。作者可以让弹量在新弹匣「咔哒」一声插到位时更新。**在这声响之前打断，枪里仍然没子弹。** 在这之后打断，即使收尾动作还没播完，新装入的子弹也已经计入弹量。
+本版仅支持以上游戏和 SKSE 版本，不支持 AE 1.6.x 或 VR。
 
-换成另一把枪，作者可以重新安排这个时机，配合自己的动作和音效。框架负责跟踪弹药状态，并把结果显示在 HUD 上。
-
-## 正在测试的功能
-
-| 系统 | 游戏中的表现 |
+| MO2 安装包 | 包含内容 |
 | --- | --- |
-| 射击与弹道 | 半自动、全自动、三连发。不同武器可采用即时命中，或让弹丸有飞行时间和下坠。 |
-| 瞄准与后坐 | 腰射和举枪瞄准可分别调整散布与后坐。连续射击时，准星和枪口的移动随武器而变。 |
-| 动作与视角 | 第一、第三人称下的握持、举瞄、换弹和检视。手指、弹匣和枪机的动作细节取决于武器包。 |
-| 战斗界面 | HUD 显示枪名、弹匣余量、备弹和射击模式，配合准星与命中提示。 |
-| 枪械精通 | 独立于角色等级的成长系统，分为精准、火力、战术和重型武器四条路线。 |
+| [**SGF 主包** · 2.47 MiB](https://github.com/Yukazi-git/Skyrim-Gun-Framework/releases/download/v0.18.0/SGF-v0.18.0-FOMOD.zip) | 必装。框架运行库、枪械 HUD、三种击杀徽章和命中提示音 |
+| [**枪械精通** · 3.18 MiB](https://github.com/Yukazi-git/Skyrim-Gun-Framework/releases/download/v0.18.0/SGF-Mastery-v0.18.0-FOMOD.zip) | 可选。独立的经验成长配置、四条技能分支和 F7 面板入口 |
 
-**当前测试环境**　Windows x64 · Skyrim SE 1.5.97 · SKSE64 2.0.20。当前测试版不支持 AE 1.6.x 和 VR。功能、接口和兼容范围仍可能调整。
+> [!IMPORTANT]
+> **枪械与弹药由兼容武器包提供。** 单独安装框架后，背包里不会多出枪。请用上表中的 FOMOD 安装包。GitHub 自动生成的 *Source code* 压缩包只包含仓库文件。
 
-**后续重点**　简化第三方武器包的接入，检查不同角色骨架下的握姿，并补充自动化测试。
+[全部发行文件](https://github.com/Yukazi-git/Skyrim-Gun-Framework/releases/tag/v0.18.0) · [SHA-256 校验值](https://github.com/Yukazi-git/Skyrim-Gun-Framework/releases/download/v0.18.0/SHA256SUMS.txt) · [安装与升级说明](docs/RELEASE-v0.18.0.md)
 
-## 想制作自己的武器包？
+## 用 MO2 安装
 
-可以先准备有权使用的模型、贴图、动作和音效，再标记换弹、上膛等动作的关键时刻。SGF 的设计允许不同武器包共用一份 Core，由各自的作者决定握姿、射速、后坐和动作时序。SDK 尚未公开，现阶段建议先整理素材和需求，等接口公开后再制作配置。
+1. 完整安装 SKSE64 2.0.20 和配套脚本，通过 SKSE 启动游戏。
+2. 安装 SGF 主包，在安装器中选择一种击杀徽章，启用 `SGF.esm`。
+3. 安装兼容的武器包及其前置。需要物品栏枪械分类和图标时，再安装 SkyUI 和 Inventory Injector。
+4. 想使用技能树时，将枪械精通单独安装为一个模组。默认选项只用 F7，无须额外的技能菜单。
+5. 在 MO2 的**数据**页检查 `SKSE/Plugins/SGF.Core.dll` 和 `SKSE/Plugins/SGF.Skyrim.dll`。二者都应来自 0.18.0 主包。部分旧武器包自带宿主，请让新版框架覆盖旧文件。
 
-欢迎在 [Issues](https://github.com/Yukazi-git/Skyrim-Gun-Framework/issues) 用中文或英文描述武器类型、视角、操作顺序和预期结果。文字描述即可，请勿上传私测文件或第三方资源包。
+**旧版升级**　先备份 MO2 配置以及同名的 `.ess` 和 `.skse` 文件。将新版装入独立目录，用配置副本测试，保存前检查是否缺少旧档依赖的插件。旧目录中的 `Weapons/mastery.ini` 不再启用技能树。
 
-> **需求示例**　我在做一把逐发装填的霰弹枪。第一人称下，装入第二发后按射击键，我希望角色立即停止装填、打出一发，枪里还剩一发。
+## 游戏内体验
 
-## 如何关注发布？
+| 系统 | 表现 |
+| --- | --- |
+| 弹药与换弹 | 每把枪单独记录弹药。装入新弹匣前打断换弹，弹量保持原值。装入后再打断，新弹药已经生效。 |
+| 射击与弹道 | 支持半自动、点射和全自动。武器作者可以选择射线或投射物，分别调整散布与后坐力。 |
+| 瞄准镜 | 使用支持变倍的瞄准镜时，滚动鼠标滚轮可选择 2、4、6、8 倍。镜外视野保持原样，镜内取样放大，细节取决于画面分辨率。 |
+| 右键模式 | 同时支持机瞄和右键技能的武器，拔出后可在空闲时按未被占用的 **Home** 切换。安装精通后，在 **F7** 面板内按 **Home**。 |
+| 武器动作 | 武器包提供第一、第三人称姿势，以及切枪、装填、检视和机械部件的动作时序。 |
 
-在仓库顶部选择 **Watch → Custom → Releases**，即可订阅发布通知。也可以直接查看 [Releases](https://github.com/Yukazi-git/Skyrim-Gun-Framework/releases)。
+### 选择击杀徽章
 
-SGF 计划开源，核心源码尚未公开。仓库采用 [MIT 许可证](https://github.com/Yukazi-git/Skyrim-Gun-Framework/blob/main/LICENSE)。独立武器包中的模型、动作、音效等素材遵循各自的授权条款。
+![三种击杀徽章和不同连杀数的显示效果](assets/sgf-medals.png)
+
+从左到右依次为**折翼军衔、星轨金章、翡翠晶盾**。三种样式默认都按 10 秒计算连杀。准星、命中标记和 HUD 可在 `SKSE/Plugins/SGF/FirearmHUD.ini` 中调整。
+
+### 枪械精通
+
+拔出兼容枪械后按 **F7**，用方向键选择天赋，按 **Enter** 学习。每 10 级获得 1 点天赋，精准、火力、战术、重型四条路线共用点数。
+
+从 1 级升到 2 级需要 **12 点经验**。默认每秒最多获得 1 点命中经验，每个敌人一轮战斗最多提供 8 次有效命中，首次击杀另加 2 点。主弹命中后立即由附加效果补刀，合计获得 3 点。只有经过 SGF 确认的敌对目标实际掉血才计入。成长参数在 `SKSE/Plugins/SGF/Mastery/mastery.ini` 中调整。
+
+<details>
+<summary>如何启用五角星或锻莫齿轮的技能轮播入口</summary>
+
+这两种入口需要 Custom Skill Menu、Custom Skills Framework、JContainers SE、SkyUI 和 ConsoleUtil SSE Extended。启用 `metaSkillMenu.esp` 和 `SGFMastery.esp`，让 `SGF.esm` 排在 `SGFMastery.esp` 之前。轮播入口与 F7 共用同一份进度。
+
+</details>
+
+## 反馈与作者接入
+
+本版通过离线检查。不同整合包、画面设置及已有存档中的实际效果仍需验证。遇到问题时，请在[问题反馈](https://github.com/Yukazi-git/Skyrim-Gun-Framework/issues/new?template=bug-report.md)里填写版本和复现步骤，上传日志前请隐去个人信息。
+
+武器作者可以用中文或英文[提交接入建议](https://github.com/Yukazi-git/Skyrim-Gun-Framework/issues/new?template=weapon-feedback.md)。例如制作逐发装填的霰弹枪时，可以描述玩家在装入第二发后立即开火，接下来期望看到的动作和剩余弹量。
+
+本次公开框架运行库和可选扩展。核心源码、作者工具（SDK）及私测武器包暂未公开。仓库[许可证](LICENSE)与独立武器资源的授权各自适用。主包三份提示音的来源收录在 `Sound/FX/SGF/Feedback/ASSET_LICENSES.md`。

@@ -6,8 +6,8 @@ labels: ""
 assignees: ""
 ---
 
-<!-- English or Chinese is fine. SGF is in testing. Please keep private builds, third-party assets and personal information out of this issue. -->
-<!-- 中英文均可。SGF 仍在测试，请勿上传私测文件、第三方素材或个人信息。 -->
+<!-- English or Chinese is fine. Please keep private builds, third-party assets and personal information out of this issue. -->
+<!-- 中英文均可。请勿上传私测文件、第三方素材或个人信息。 -->
 
 ### Weapon and camera view / 武器类型与视角
 

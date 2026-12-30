@@ -1,48 +1,70 @@
-![SGF · Skyrim Gun Framework](assets/sgf-banner.png)
+![Skyrim Gun Framework](assets/sgf-banner.png)
 
-**English** · [简体中文](README.zh-CN.md)　|　[Releases](https://github.com/Yukazi-git/Skyrim-Gun-Framework/releases) · [Feedback](https://github.com/Yukazi-git/Skyrim-Gun-Framework/issues)
-
-> [!IMPORTANT]
-> **SGF is in testing. No public build or release date is available yet.**
->
-> This repository currently describes the project. The Core source code, installable files, authoring tools (SDK) and test weapons are still private. GitHub’s `Download ZIP` gives you the repository files, which you can’t install as a mod with MO2.
+**English** · [简体中文](README.zh-CN.md)　|　[Release notes](https://github.com/Yukazi-git/Skyrim-Gun-Framework/releases/tag/v0.18.0) · [Report a bug](https://github.com/Yukazi-git/Skyrim-Gun-Framework/issues/new?template=bug-report.md) · [Suggest a weapon feature](https://github.com/Yukazi-git/Skyrim-Gun-Framework/issues/new?template=weapon-feedback.md)
 
 # Skyrim Gun Framework
 
-**SGF** gives weapon authors a shared system for firing, ammunition and saves in Skyrim Special Edition. Switch from one author’s pistol to another’s rifle and you keep the same controls, ammo display and Firearm Mastery progress. Each weapon can still feel different.
+SGF handles firing, reloads, ammunition and the combat HUD for **Skyrim Special Edition**. Each weapon pack can define how its guns move, shoot and sound. Players can switch between packs while keeping the same controls and optional Firearm Mastery progression.
 
-**Does Core give me any guns?** No. SGF Core handles the shared mechanics. A compatible weapon pack supplies the guns. Weapons shown in demos are for testing. Check the release notes when a build is published to see what it includes.
+## Download 0.18.0
 
-## What happens if I interrupt a reload?
+**Windows x64 · Skyrim SE 1.5.97 · SKSE64 2.0.20**
 
-Take an empty pistol. The author can set the ammo counter to update the instant the new magazine clicks into place. **Interrupt the reload before that click and the pistol is still empty.** Interrupt it just after and the new rounds already count, even if the animation hasn’t finished.
+This build requires these exact runtime versions. AE 1.6.x and VR are unsupported.
 
-Another author can move that moment to match a different animation and sound cue. SGF tracks the ammunition and updates the HUD for both weapons.
-
-## Features in testing
-
-| System | In game |
+| MO2 installer | What you get |
 | --- | --- |
-| Firing and ballistics | Semi-auto, full-auto and three-round burst. Shots can hit instantly or travel over time with bullet drop. |
-| Aiming and recoil | Hip fire and aiming down sights have separate spread and recoil settings. Weapons can follow different recoil patterns during sustained fire. |
-| Animation | First- and third-person grips, aiming, reloads and inspections. The weapon pack supplies the motion for fingers, magazines and moving parts. |
-| Combat HUD | Weapon name, rounds loaded, reserve ammo and fire mode, plus reticle and hit feedback. |
-| Firearm Mastery | Progress independently of character level across four branches — Precision, Firepower, Tactics and Heavy Weapons. |
+| [**SGF Core** · 2.47 MiB](https://github.com/Yukazi-git/Skyrim-Gun-Framework/releases/download/v0.18.0/SGF-v0.18.0-FOMOD.zip) | Required for SGF weapons. Includes the runtime, HUD, three medal styles and hit sounds. |
+| [**Firearm Mastery** · 3.18 MiB](https://github.com/Yukazi-git/Skyrim-Gun-Framework/releases/download/v0.18.0/SGF-Mastery-v0.18.0-FOMOD.zip) | Optional. Adds XP, four skill branches and the F7 panel. Skill labels are in Chinese. |
 
-**Current test setup**　Windows x64 · Skyrim SE 1.5.97 · SKSE64 2.0.20. The test build does not support AE 1.6.x or VR. Features, interfaces and compatibility may change.
+> [!IMPORTANT]
+> **Bring a compatible weapon pack.** Neither installer adds a gun or ammunition. Installing Core alone leaves your inventory unchanged. Use the two FOMOD downloads above. GitHub’s *Source code* archives contain the repository files.
 
-**Next priorities**　Make it easier to integrate independent weapon packs, check grips across different character skeletons and expand automated tests.
+[All release files](https://github.com/Yukazi-git/Skyrim-Gun-Framework/releases/tag/v0.18.0) · [SHA-256 checksums](https://github.com/Yukazi-git/Skyrim-Gun-Framework/releases/download/v0.18.0/SHA256SUMS.txt) · [Installation and upgrade guide](docs/RELEASE-v0.18.0.md#english)
 
-## Want to make a weapon pack?
+## Install with Mod Organizer 2
 
-Start with models, textures, animations and sounds you have permission to use. Mark the key moments in each reload and chambering animation. Packs are designed to share one copy of Core while authors set their own grips, fire rates, recoil and timing. Until the SDK is public, focus on assets and behavior. Configuration details may change.
+1. Install SKSE64 2.0.20 with its matching scripts. Launch the game through SKSE.
+2. Install the Core ZIP, choose a medal style and enable `SGF.esm`.
+3. Install a compatible weapon pack and its requirements. For inventory icons and categories, add SkyUI and Inventory Injector.
+4. Optionally install the Mastery ZIP as a separate mod. The default F7 option needs no additional skill menu.
+5. In MO2’s **Data** tab, check that `SKSE/Plugins/SGF.Core.dll` and `SKSE/Plugins/SGF.Skyrim.dll` both come from Core 0.18.0. Older weapon packs sometimes ship their own copy.
 
-Describe your use case in [Issues](https://github.com/Yukazi-git/Skyrim-Gun-Framework/issues) in English or Chinese. Include the weapon type, camera view, sequence of actions and expected result. A description is enough. Please keep private builds and third-party asset packs out of uploads.
+**Upgrading**　Back up your MO2 profile and matching `.ess` and `.skse` files first. Install into a clean mod directory and test on a copied profile. Check for missing plugins before saving. Legacy `Weapons/mastery.ini` files no longer enable Mastery.
 
-> **Example request**　I’m making a shotgun that loads one shell at a time. In first person, if I press fire just after loading the second shell, I want the reload to stop, one shell to fire and one to stay loaded.
+## In play
 
-## How do I follow the release?
+| System | Behavior |
+| --- | --- |
+| Ammunition | SGF tracks ammunition per weapon. Interrupt a reload before the new magazine seats and the old count remains. Interrupt it after that point and the new rounds count. |
+| Firing | Semi-auto, burst and automatic fire. Weapon authors can choose hitscan or projectile travel, spread and recoil. |
+| Sights | Roll the mouse wheel while aiming through a compatible scope to select 2×, 4×, 6× or 8×. Only the lens area magnifies. Image detail depends on the resolution of the rendered frame. |
+| Controls | On weapons with a secondary skill and sights, press an unbound **Home** key while drawn and idle to switch modes. With Mastery installed, use **Home** inside the **F7** panel. |
+| Animation | Weapon packs supply first- and third-person poses and timing for drawing, reloading, inspecting and moving parts. |
 
-Choose **Watch → Custom → Releases** at the top of this repository to receive release notifications, or check [Releases](https://github.com/Yukazi-git/Skyrim-Gun-Framework/releases) directly.
+### Choose your hit feedback
 
-SGF is intended to be open source. The Core source code is still private. This repository uses the [MIT License](https://github.com/Yukazi-git/Skyrim-Gun-Framework/blob/main/LICENSE). Models, animations, sounds and other assets in independent weapon packs have their own terms.
+![Three kill medal styles showing the same streak counts](assets/sgf-medals.png)
+
+From left to right, **Rank Chevrons**, **Orbital Dial** and **Crystal Shield**. Each uses the same ten-second streak window. Edit `SKSE/Plugins/SGF/FirearmHUD.ini` to adjust the reticle, hit markers and HUD.
+
+### Firearm Mastery
+
+Draw a compatible weapon and press **F7**. Use the arrow keys to select a talent and **Enter** to learn it. Gain a point every ten levels across Precision, Firepower, Tactics and Heavy Weapons.
+
+The first level takes **12 XP**. At default settings, confirmed damage to a hostile target grants one hit XP per second at most, up to eight credited hits per enemy per engagement. A kill adds two XP. A shot followed immediately by a lethal secondary effect earns three XP in total. Damage must be confirmed through SGF. Tune the rewards and limits in `SKSE/Plugins/SGF/Mastery/mastery.ini`.
+
+<details>
+<summary>Optional star and gear entries for Custom Skill Menu</summary>
+
+These entries require Custom Skill Menu, Custom Skills Framework, JContainers SE, SkyUI and ConsoleUtil SSE Extended. Enable `metaSkillMenu.esp` and `SGFMastery.esp`, with `SGF.esm` before `SGFMastery.esp`. Both entries share the same progress as F7.
+
+</details>
+
+## Support and development
+
+This release passed offline checks. In-game results with specific mod lists, graphics settings and existing saves still need confirmation. [Report a problem](https://github.com/Yukazi-git/Skyrim-Gun-Framework/issues/new?template=bug-report.md) with your versions and steps to reproduce it. Please redact personal information from logs.
+
+Weapon authors can [propose a behavior](https://github.com/Yukazi-git/Skyrim-Gun-Framework/issues/new?template=weapon-feedback.md) in English or Chinese. For a shell-by-shell shotgun, for example, describe what should happen if the player fires just after loading the second shell.
+
+This release distributes the runtime and optional add-on. Core source, the authoring SDK and test weapons remain private. See the repository [license](LICENSE). The three feedback sounds have their own credits in `Sound/FX/SGF/Feedback/ASSET_LICENSES.md`. Independent weapon assets retain their own terms.
