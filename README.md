@@ -22,6 +22,15 @@ This build requires these exact runtime versions. AE 1.6.x and VR are unsupporte
 
 [All release files](https://github.com/Yukazi-git/Skyrim-Gun-Framework/releases/tag/v0.18.0) · [SHA-256 checksums](https://github.com/Yukazi-git/Skyrim-Gun-Framework/releases/download/v0.18.0/SHA256SUMS.txt) · [Installation and upgrade guide](docs/RELEASE-v0.18.0.md#english)
 
+## Make your first SGF weapon
+
+Build **Aster**, a semi-automatic energy weapon, with the [lesson files](docs/authoring/aster/). Both guides use the same example. You can test the configuration with Python 3.10+ before creating your own ESP, meshes and sounds.
+
+| Workflow | English | 简体中文 |
+| --- | --- | --- |
+| Author the records and model by hand | [Manual walkthrough](docs/authoring/manual.md) | [手工制作教程](docs/authoring/manual.zh-CN.md) |
+| Use an AI assistant and verify its changes | [AI-assisted walkthrough](docs/authoring/ai.md) | [AI 辅助教程](docs/authoring/ai.zh-CN.md) |
+
 ## Install with Mod Organizer 2
 
 1. Install SKSE64 2.0.20 with its matching scripts. Launch the game through SKSE.

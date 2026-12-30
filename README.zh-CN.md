@@ -22,6 +22,15 @@
 
 [全部发行文件](https://github.com/Yukazi-git/Skyrim-Gun-Framework/releases/tag/v0.18.0) · [SHA-256 校验值](https://github.com/Yukazi-git/Skyrim-Gun-Framework/releases/download/v0.18.0/SHA256SUMS.txt) · [安装与升级说明](docs/RELEASE-v0.18.0.md)
 
+## 制作你的第一把 SGF 武器
+
+两条路线都用半自动能量枪 **Aster（星芒）** 练习。下载[教学文件](docs/authoring/aster/)后，用 Python 3.10 或更高版本就能先验证配置。进游戏前还需制作自己的 ESP、模型和音效。
+
+| 选择路线 | 简体中文 | English |
+| --- | --- | --- |
+| 自己建立插件记录、整理模型和调试动作 | [手工制作教程](docs/authoring/manual.zh-CN.md) | [Manual walkthrough](docs/authoring/manual.md) |
+| 用 AI 辅助配表、核对引用和验证修改 | [AI 辅助教程](docs/authoring/ai.zh-CN.md) | [AI-assisted walkthrough](docs/authoring/ai.md) |
+
 ## 用 MO2 安装
 
 1. 完整安装 SKSE64 2.0.20 和配套脚本，通过 SKSE 启动游戏。

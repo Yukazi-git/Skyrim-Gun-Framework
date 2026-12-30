@@ -1,0 +1,21 @@
+{
+  "id": "workshop.aster",
+  "label": "Aster",
+  "plugin": "WorkshopAster.esp",
+  "forms": {
+    "WEAP": "000810",
+    "MISC": "000811",
+    "STAT": "000812",
+    "ARTO": "000813",
+    "SPEL": "000814",
+    "SOUN": "000815",
+    "SNDR": "000816"
+  },
+  "capacity": 12,
+  "rpm": 300,
+  "damage": 20,
+  "grip": [0, 0, 0],
+  "support": [0, 15, 1],
+  "rear": [0, -4, 5],
+  "front": [0, 24, 5]
+}
