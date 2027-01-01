@@ -1,12 +1,14 @@
 ![Skyrim Gun Framework](assets/sgf-banner.png)
 
-**English** · [简体中文](README.zh-CN.md)　|　[Release notes](https://github.com/Yukazi-git/Skyrim-Gun-Framework/releases/tag/v0.18.0) · [Report a bug](https://github.com/Yukazi-git/Skyrim-Gun-Framework/issues/new?template=bug-report.md) · [Suggest a weapon feature](https://github.com/Yukazi-git/Skyrim-Gun-Framework/issues/new?template=weapon-feedback.md)
+**English** · [简体中文](README.zh-CN.md)　|　[Release notes](https://github.com/Yukazi-git/Skyrim-Gun-Framework/releases/tag/v0.18.1) · [Report a bug](https://github.com/Yukazi-git/Skyrim-Gun-Framework/issues/new?template=bug-report.md) · [Suggest a weapon feature](https://github.com/Yukazi-git/Skyrim-Gun-Framework/issues/new?template=weapon-feedback.md)
 
 # Skyrim Gun Framework
 
 SGF handles firing, reloads, ammunition and the combat HUD for **Skyrim Special Edition**. Each weapon pack can define how its guns move, shoot and sound. Players can switch between packs while keeping the same controls and optional Firearm Mastery progression.
 
-## Download 0.18.0
+## Download 0.18.1
+
+Fixes a callback lookup failure that could crash weapon swaps with One Click Power Attack NG (OCPA). Only `SGF.Skyrim.dll` changed at runtime. The core DLL, weapon profiles, save format and optional Firearm Mastery 0.18.0 are unchanged.
 
 **Windows x64 · Skyrim SE 1.5.97 · SKSE64 2.0.20**
 
@@ -14,13 +16,13 @@ This build requires these exact runtime versions. AE 1.6.x and VR are unsupporte
 
 | MO2 installer | What you get |
 | --- | --- |
-| [**SGF Core** · 2.47 MiB](https://github.com/Yukazi-git/Skyrim-Gun-Framework/releases/download/v0.18.0/SGF-v0.18.0-FOMOD.zip) | Required for SGF weapons. Includes the runtime, HUD, three medal styles and hit sounds. |
-| [**Firearm Mastery** · 3.18 MiB](https://github.com/Yukazi-git/Skyrim-Gun-Framework/releases/download/v0.18.0/SGF-Mastery-v0.18.0-FOMOD.zip) | Optional. Adds XP, four skill branches and the F7 panel. Skill labels are in Chinese. |
+| [**SGF Core** · 2.47 MiB](https://github.com/Yukazi-git/Skyrim-Gun-Framework/releases/download/v0.18.1/SGF-v0.18.1-FOMOD.zip) | Required for SGF weapons. Includes the runtime, HUD, three medal styles and hit sounds. |
+| [**Firearm Mastery** · 3.18 MiB](https://github.com/Yukazi-git/Skyrim-Gun-Framework/releases/download/v0.18.1/SGF-Mastery-v0.18.0-FOMOD.zip) | Optional. Adds XP, four skill branches and the F7 panel. Skill labels are in Chinese. |
 
 > [!IMPORTANT]
 > **Bring a compatible weapon pack.** Neither installer adds a gun or ammunition. Installing Core alone leaves your inventory unchanged. Use the two FOMOD downloads above. GitHub’s *Source code* archives contain the repository files.
 
-[All release files](https://github.com/Yukazi-git/Skyrim-Gun-Framework/releases/tag/v0.18.0) · [SHA-256 checksums](https://github.com/Yukazi-git/Skyrim-Gun-Framework/releases/download/v0.18.0/SHA256SUMS.txt) · [Installation and upgrade guide](docs/RELEASE-v0.18.0.md#english)
+[All release files](https://github.com/Yukazi-git/Skyrim-Gun-Framework/releases/tag/v0.18.1) · [SHA-256 checksums](https://github.com/Yukazi-git/Skyrim-Gun-Framework/releases/download/v0.18.1/SHA256SUMS.txt) · [Installation and upgrade guide](docs/RELEASE-v0.18.1.md#english)
 
 ## Make your first SGF weapon
 
@@ -37,7 +39,7 @@ Build **Aster**, a semi-automatic energy weapon, with the [lesson files](docs/au
 2. Install the Core ZIP, choose a medal style and enable `SGF.esm`.
 3. Install a compatible weapon pack and its requirements. For inventory icons and categories, add SkyUI and Inventory Injector.
 4. Optionally install the Mastery ZIP as a separate mod. The default F7 option needs no additional skill menu.
-5. In MO2’s **Data** tab, check that `SKSE/Plugins/SGF.Core.dll` and `SKSE/Plugins/SGF.Skyrim.dll` both come from Core 0.18.0. Older weapon packs sometimes ship their own copy.
+5. Check `SKSE/Plugins/SGF.Core.dll` and `SKSE/Plugins/SGF.Skyrim.dll` in MO2’s **Data** tab. By default, both should come from the 0.18.1 package. If a weapon pack requires a custom host, update it to a build with this fix and let that host override SGF.Skyrim.dll. An older host will undo the fix.
 
 **Upgrading**　Back up your MO2 profile and matching `.ess` and `.skse` files first. Install into a clean mod directory and test on a copied profile. Check for missing plugins before saving. Legacy `Weapons/mastery.ini` files no longer enable Mastery.
 

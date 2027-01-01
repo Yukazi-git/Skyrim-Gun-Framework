@@ -1,12 +1,14 @@
 ![天际枪械框架](assets/sgf-banner.png)
 
-[English](README.md) · **简体中文**　｜　[发行说明](https://github.com/Yukazi-git/Skyrim-Gun-Framework/releases/tag/v0.18.0) · [反馈问题](https://github.com/Yukazi-git/Skyrim-Gun-Framework/issues/new?template=bug-report.md) · [建议武器功能](https://github.com/Yukazi-git/Skyrim-Gun-Framework/issues/new?template=weapon-feedback.md)
+[English](README.md) · **简体中文**　｜　[发行说明](https://github.com/Yukazi-git/Skyrim-Gun-Framework/releases/tag/v0.18.1) · [反馈问题](https://github.com/Yukazi-git/Skyrim-Gun-Framework/issues/new?template=bug-report.md) · [建议武器功能](https://github.com/Yukazi-git/Skyrim-Gun-Framework/issues/new?template=weapon-feedback.md)
 
 # 天际枪械框架
 
 **Skyrim Gun Framework（SGF）** 为《上古卷轴 V：天际》特别版提供射击、换弹、弹药记录和战斗界面。不同作者可以为武器设计各自的动作、射击手感和声音。玩家切换武器包时，可以沿用熟悉的操作和枪械精通进度。
 
-## 下载 0.18.0 正式版
+## 下载 0.18.1 正式版
+
+修复了同时使用 One Click Power Attack NG（OCPA）时，切枪可能因找不到攻击回调而闪退的问题。本次只更换一个运行文件 `SGF.Skyrim.dll`。核心 DLL、武器配置、存档格式及可选的枪械精通 0.18.0 均保持原样。
 
 **Windows x64 · Skyrim SE 1.5.97 · SKSE64 2.0.20**
 
@@ -14,13 +16,13 @@
 
 | MO2 安装包 | 包含内容 |
 | --- | --- |
-| [**SGF 主包** · 2.47 MiB](https://github.com/Yukazi-git/Skyrim-Gun-Framework/releases/download/v0.18.0/SGF-v0.18.0-FOMOD.zip) | 必装。框架运行库、枪械 HUD、三种击杀徽章和命中提示音 |
-| [**枪械精通** · 3.18 MiB](https://github.com/Yukazi-git/Skyrim-Gun-Framework/releases/download/v0.18.0/SGF-Mastery-v0.18.0-FOMOD.zip) | 可选。独立的经验成长配置、四条技能分支和 F7 面板入口 |
+| [**SGF 主包** · 2.47 MiB](https://github.com/Yukazi-git/Skyrim-Gun-Framework/releases/download/v0.18.1/SGF-v0.18.1-FOMOD.zip) | 必装。框架运行库、枪械 HUD、三种击杀徽章和命中提示音 |
+| [**枪械精通** · 3.18 MiB](https://github.com/Yukazi-git/Skyrim-Gun-Framework/releases/download/v0.18.1/SGF-Mastery-v0.18.0-FOMOD.zip) | 可选。独立的经验成长配置、四条技能分支和 F7 面板入口 |
 
 > [!IMPORTANT]
 > **枪械与弹药由兼容武器包提供。** 单独安装框架后，背包里不会多出枪。请用上表中的 FOMOD 安装包。GitHub 自动生成的 *Source code* 压缩包只包含仓库文件。
 
-[全部发行文件](https://github.com/Yukazi-git/Skyrim-Gun-Framework/releases/tag/v0.18.0) · [SHA-256 校验值](https://github.com/Yukazi-git/Skyrim-Gun-Framework/releases/download/v0.18.0/SHA256SUMS.txt) · [安装与升级说明](docs/RELEASE-v0.18.0.md)
+[全部发行文件](https://github.com/Yukazi-git/Skyrim-Gun-Framework/releases/tag/v0.18.1) · [SHA-256 校验值](https://github.com/Yukazi-git/Skyrim-Gun-Framework/releases/download/v0.18.1/SHA256SUMS.txt) · [安装与升级说明](docs/RELEASE-v0.18.1.md)
 
 ## 制作你的第一把 SGF 武器
 
@@ -37,7 +39,7 @@
 2. 安装 SGF 主包，在安装器中选择一种击杀徽章，启用 `SGF.esm`。
 3. 安装兼容的武器包及其前置。需要物品栏枪械分类和图标时，再安装 SkyUI 和 Inventory Injector。
 4. 想使用技能树时，将枪械精通单独安装为一个模组。默认选项只用 F7，无须额外的技能菜单。
-5. 在 MO2 的**数据**页检查 `SKSE/Plugins/SGF.Core.dll` 和 `SKSE/Plugins/SGF.Skyrim.dll`。二者都应来自 0.18.0 主包。部分旧武器包自带宿主，请让新版框架覆盖旧文件。
+5. 在 MO2 的**数据**页检查 `SKSE/Plugins/SGF.Core.dll` 和 `SKSE/Plugins/SGF.Skyrim.dll`。默认让 0.18.1 主包提供这两个文件。如果武器包需要定制的 `SGF.Skyrim.dll`，请使用已集成此次修复的版本，并让它覆盖主包。保留旧的定制版会让修复失效。
 
 **旧版升级**　先备份 MO2 配置以及同名的 `.ess` 和 `.skse` 文件。将新版装入独立目录，用配置副本测试，保存前检查是否缺少旧档依赖的插件。旧目录中的 `Weapons/mastery.ini` 不再启用技能树。
 
